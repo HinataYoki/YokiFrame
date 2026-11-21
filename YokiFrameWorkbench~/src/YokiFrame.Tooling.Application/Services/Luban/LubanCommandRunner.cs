@@ -98,7 +98,7 @@ public sealed class LubanCommandRunner
     /// <param name="workDirectory">已验证存在的进程工作目录。</param>
     /// <param name="arguments">业务参数。</param>
     /// <returns>可直接启动的进程描述。</returns>
-    private static ProcessStartInfo CreateStartInfo(
+    internal static ProcessStartInfo CreateStartInfo(
         string executablePath,
         string workDirectory,
         IReadOnlyList<string> arguments)
@@ -113,6 +113,7 @@ public sealed class LubanCommandRunner
             RedirectStandardError = true,
             CreateNoWindow = true
         };
+        startInfo.Environment["DOTNET_ROLL_FORWARD"] = "Major";
         if (isDotnetAssembly)
         {
             startInfo.ArgumentList.Add(executablePath);

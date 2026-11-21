@@ -41,7 +41,7 @@ CLI 的未知选项、非法数值或缺失必填项会在进入命令前直接�
 
 | 现象 | 处理 |
 | --- | --- |
-| TableKit 生成失败 | 先确认 Luban 路径、`luban.conf`、code/data target 和输出目录；生成前执行验证。 |
+| TableKit 生成失败 | 先确认 Luban 路径、`luban.conf`、code/data target 和输出目录；生成前执行验证。若日志提示 `Microsoft.NETCore.App` 版本缺失，Workbench 会为 Luban 子进程启用 `DOTNET_ROLL_FORWARD=Major`，允许旧版 Luban 使用机器上较新的 .NET 运行时；仍失败时再安装日志要求的运行时或更新 Luban。 |
 | 本地化文本显示缺失标记 | 确认已调用 `LocalizationKit.SetProvider`，目标语言已加载，且文本 ID 存在。 |
 | ActionKit 不推进 | 确认宿主只接入一个 scheduler，并在销毁对象时取消 controller。 |
 | FsmKit 不更新 | 确认 Unity/Godot 生命周期持续调用对应的更新入口，并且 FSM 已 `Start`。 |
